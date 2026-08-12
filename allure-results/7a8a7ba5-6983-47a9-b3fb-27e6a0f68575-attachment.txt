@@ -1,0 +1,7 @@
+Access Token: d28c2c0e5f8ea994d65b0ef8ac5e04dd00cc95764b936c3f2f808ec1d247da92
+POST Order Response:
+{
+  "created": true,
+  "orderId": "rXWA-bE3ATkIwQWosiozh"
+}
+Order rXWA-bE3ATkIwQWosiozh created successfully
