@@ -10,20 +10,18 @@ export class ProductsPage {
   constructor(page: Page) {
     this.page = page;
     this.title = page.locator('.title');
-    this.inventoryItems = page.locator('.inventory_item');
-    this.cartBadge = page.locator('.shopping_cart_badge');
-    this.cartLink = page.locator('.shopping_cart_link');
+    this.inventoryItems = page.locator('//button[@id="add-to-cart-sauce-labs-backpack"]/ancestor::div[@class="inventory_item"]');
+    this.cartBadge = page.locator('//span[@class="shopping_cart_badge"]');
+    this.cartLink = page.locator('//a[@class="shopping_cart_link"]');
   }
 
   async verifyOnPage(): Promise<void> {
     await expect(this.title).toHaveText('Products');
-    await this.page.waitForTimeout(1000);
   }
 
   async addProductToCartByName(productName: string): Promise<void> {
     const product = this.inventoryItems.filter({ hasText: productName });
     await product.locator('button:has-text("Add to cart")').click();
-    await this.page.waitForTimeout(1000);
   }
 
   async getCartCount(): Promise<string> {
@@ -32,6 +30,5 @@ export class ProductsPage {
 
   async goToCart(): Promise<void> {
     await this.cartLink.click();
-    await this.page.waitForTimeout(1000);
   }
 }
